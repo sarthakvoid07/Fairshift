@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://YOUR-CLOUD-RUN-URL"><img alt="Live demo" src="https://img.shields.io/badge/Live_demo-Cloud_Run-F2A900?style=for-the-badge&logo=googlecloud&logoColor=1B2A3A&labelColor=F7F8F5"></a>
+  <a href="https://fairshift-smoky.vercel.app"><img alt="Live demo" src="https://img.shields.io/badge/Live_demo-fairshift--smoky.vercel.app-F2A900?style=for-the-badge&logo=vercel&logoColor=1B2A3A&labelColor=F7F8F5"></a>
   <img alt="UN SDG 8" src="https://img.shields.io/badge/UN_SDG-8_Decent_Work-A21942?style=for-the-badge">
 </p>
 
