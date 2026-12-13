@@ -153,6 +153,13 @@ function send(res, status, data) {
 let serverlessApp;
 export default function handler(req, res) {
   serverlessApp ??= createApp();
+  // vercel.json sends every path to /api?__path=<original path>; put the original back so routing sees it.
+  const url = new URL(req.url, 'http://localhost');
+  const original = url.searchParams.get('__path');
+  if (original) {
+    url.searchParams.delete('__path');
+    req.url = original + url.search;
+  }
   serverlessApp.emit('request', req, res);
 }
 
