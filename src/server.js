@@ -149,7 +149,13 @@ function send(res, status, data) {
   res.end(JSON.stringify(data));
 }
 
-// Vercel imports this module through api/index.js and must not open a port.
+// Serverless hosts (Vercel) call this default export per request instead of opening a port.
+let serverlessApp;
+export default function handler(req, res) {
+  serverlessApp ??= createApp();
+  serverlessApp.emit('request', req, res);
+}
+
 if (!process.env.VERCEL && process.argv[1] === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT) || 8080;
   createApp().listen(port, () => console.log(`FairShift listening on :${port}`));
